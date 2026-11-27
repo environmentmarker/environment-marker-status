@@ -5,12 +5,12 @@
   "description": "status.environmentmarker.io: checks the services every few minutes and publishes a static status page.",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "scripts": {
     "check": "node scripts/run.mjs",
     "build": "node scripts/run.mjs --no-checks",
     "preview": "node scripts/run.mjs --no-checks && node scripts/serve.mjs",
-    "test": "node --test tests/"
+    "test": "node --test \"tests/*.test.mjs\""
   }
 }
