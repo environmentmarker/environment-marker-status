@@ -1,0 +1,15 @@
+{
+  "incidents": [
+    {
+      "id": "2026-11-27-pre-launch",
+      "title": "Getting ready for launch",
+      "impact": "maintenance",
+      "components": ["api", "site"],
+      "scheduledStart": "2026-11-27T00:00:00Z",
+      "scheduledEnd": "2027-01-31T23:59:00Z",
+      "updates": [
+        { "at": "2026-11-27T09:00:00Z", "status": "in_progress", "text": "Environment Marker is getting ready for launch. The extension sync service and the new website go live on launch day; until then their checks are paused." }
+      ]
+    }
+  ]
+}

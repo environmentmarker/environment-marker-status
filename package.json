@@ -1,0 +1,16 @@
+{
+  "name": "environment-marker-status",
+  "private": true,
+  "version": "1.0.0",
+  "description": "status.environmentmarker.io: checks the services every few minutes and publishes a static status page.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check": "node scripts/run.mjs",
+    "build": "node scripts/run.mjs --no-checks",
+    "preview": "node scripts/run.mjs --no-checks && node scripts/serve.mjs",
+    "test": "node --test tests/"
+  }
+}

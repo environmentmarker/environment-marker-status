@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svgjs="http://svgjs.com/svgjs" width="52" height="52"><svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" width="52" height="52">
+	<title>colored-text-svg</title>
+	<style>
+		.s0 { fill: #626262 } 
+		.s1 { fill: #da4d45 } 
+		.s2 { fill: #ff4d4d } 
+	</style>
+	<g id="SvgjsG1008">
+		<path id="SvgjsPath1007" class="s0" d="m16.7 46l-15.3 4.9 4.3-14.8z"></path>
+		<path id="SvgjsPath1006" class="s1" d="m5.7 36.2l27.8-28.2 10.8 9.9-27.8 28.2z"></path>
+		<path id="SvgjsPath1005" class="s2" d="m5.7 36.3l18.5-18.7 7.2 6.5-18.4 18.7z"></path>
+		<path id="SvgjsPath1004" class="s2" d="m19.7 22l18.4-18.7 7.2 6.6-18.4 18.6z"></path>
+		<path id="SvgjsPath1003" class="s0" d="m37 2.3l13.1 11.7-5.7 5.8-13-11.7z"></path>
+		<path id="SvgjsPath1002" class="s0" d="m30.3 27.9c-1.3 0-2.4-1.1-2.4-2.4 0-1.3 1.1-2.3 2.4-2.3 1.4 0 2.5 1 2.5 2.3 0 1.3-1.1 2.4-2.5 2.4z"></path>
+		<path id="SvgjsPath1001" class="s0" d="m40.1 12.3l3.6 3.2-11.8 11.8-3.5-3.2z"></path>
+	</g>
+	<g id="SvgjsG1000">
+	</g>
+</svg><style>@media (prefers-color-scheme: light) { :root { filter: none; } }
+</style></svg>
