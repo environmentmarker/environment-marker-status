@@ -75,3 +75,33 @@ test('alerts: off by default; open and close one issue per outage', async () => 
   await syncAlerts({ opened: [], closed: [{ ...event, end: '2026-11-27T10:20:00Z' }] }, { env, fetchImpl })
   assert.ok(calls.some((c) => c.url.endsWith('/issues/7') && c.method === 'PATCH' && c.body.state === 'closed'))
 })
+
+test('a slow first answer (cold start) is measured again and the second one counts', async () => {
+  const health = { id: 'api', check: { type: 'health', url: 'https://x/health' } }
+  let calls = 0
+  const coldThenWarm = async () => {
+    calls += 1
+    if (calls === 1) await new Promise((r) => setTimeout(r, 30))
+    return response(200, { status: 'ok' })
+  }
+  const r = await runCheck(health, { ...opts(coldThenWarm), slowMs: 20 })
+  assert.equal(calls, 2)
+  assert.equal(r.state, 'operational')
+})
+
+test('a service that stays slow is still degraded after the second try', async () => {
+  const health = { id: 'api', check: { type: 'health', url: 'https://x/health' } }
+  let calls = 0
+  const alwaysSlow = async () => { calls += 1; await new Promise((r) => setTimeout(r, 30)); return response(200, { status: 'ok' }) }
+  const r = await runCheck(health, { ...opts(alwaysSlow), slowMs: 20 })
+  assert.equal(calls, 2)
+  assert.equal(r.state, 'degraded')
+})
+
+test('a fast answer is checked only once', async () => {
+  const health = { id: 'api', check: { type: 'health', url: 'https://x/health' } }
+  let calls = 0
+  const r = await runCheck(health, opts(async () => { calls += 1; return response(200, { status: 'ok' }) }))
+  assert.equal(calls, 1)
+  assert.equal(r.state, 'operational')
+})

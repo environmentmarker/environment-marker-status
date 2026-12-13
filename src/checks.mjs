@@ -1,18 +1,19 @@
 // One check per component. A check never throws: it returns
 // {state: 'operational' | 'degraded' | 'outage', ms, detail}.
-// A failed check is tried once more before it counts, so a single dropped
-// request never paints the page red.
+// A failed or slow check is tried once more before it counts, so a single
+// dropped request never paints the page red and a single cold start never
+// paints it yellow.
 
 import { SLOW_MS, TIMEOUT_MS } from './config.mjs'
 
-const timed = async (fn, fetchImpl) => {
+const timed = async (fn, fetchImpl, slowMs = SLOW_MS) => {
   const start = Date.now()
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS)
   try {
     const detail = await fn((url, init = {}) => fetchImpl(url, { ...init, signal: controller.signal, redirect: 'follow' }))
     const ms = Date.now() - start
-    return { state: detail.state ?? (ms > SLOW_MS ? 'degraded' : 'operational'), ms, detail: detail.text ?? '' }
+    return { state: detail.state ?? (ms > slowMs ? 'degraded' : 'operational'), ms, detail: detail.text ?? '' }
   } catch (e) {
     const ms = Date.now() - start
     return { state: 'outage', ms, detail: e?.name === 'AbortError' ? `no answer in ${TIMEOUT_MS / 1000} s` : String(e?.message ?? e) }
@@ -70,13 +71,22 @@ export const runners = {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
-/** Runs one component's check, retrying once after a failure. */
-export const runCheck = async (component, { fetchImpl = fetch, env = process.env, retryDelayMs = 5000 } = {}) => {
+/**
+ * Runs one component's check, once more after a failure or a slow answer,
+ * and keeps the second result. The health endpoint is only called by these
+ * checks, so its server has always shut down by the next run: the first call
+ * pays a cold start (about 3 s) that no customer sees. A real slowdown is
+ * still slow on the second call and still shows as degraded.
+ */
+export const runCheck = async (component, { fetchImpl = fetch, env = process.env, retryDelayMs = 5000, slowMs = SLOW_MS } = {}) => {
   const runner = runners[component.check.type]
   if (!runner) return { state: 'unknown', ms: 0, detail: `unknown check type ${component.check.type}` }
-  const once = () => timed((f) => runner(component.check, f, env), fetchImpl)
+  const once = () => timed((f) => runner(component.check, f, env), fetchImpl, slowMs)
   const first = await once()
-  if (first.state !== 'outage') return first
-  await sleep(retryDelayMs)
-  return once()
+  if (first.state === 'outage') {
+    await sleep(retryDelayMs)
+    return once()
+  }
+  if (first.state === 'degraded') return once()
+  return first
 }
