@@ -8,7 +8,8 @@
       "scheduledStart": "2026-12-13T00:00:00Z",
       "scheduledEnd": "2026-12-13T01:00:00Z",
       "updates": [
-        { "at": "2026-12-12T23:30:00Z", "status": "scheduled", "text": "Environment Marker opens today. Final setup runs from 09:00 to 10:00 JST (00:00 to 01:00 UTC). Sign-in and the web app may be briefly unavailable. Labels already in your browser keep working." }
+        { "at": "2026-12-12T23:30:00Z", "status": "scheduled", "text": "Environment Marker opens today. Final setup runs from 09:00 to 10:00 JST (00:00 to 01:00 UTC). Sign-in and the web app may be briefly unavailable. Labels already in your browser keep working." },
+        { "at": "2026-12-13T00:28:00Z", "status": "completed", "text": "Setup is complete. Environment Marker is open: sign-in and the web app are working normally." }
       ]
     },
     {
@@ -19,7 +20,8 @@
       "scheduledStart": "2026-11-27T00:00:00Z",
       "scheduledEnd": "2027-01-31T23:59:00Z",
       "updates": [
-        { "at": "2026-11-27T09:00:00Z", "status": "in_progress", "text": "Environment Marker is getting ready for launch. The extension sync service and the new website go live on launch day; until then their checks are paused." }
+        { "at": "2026-11-27T09:00:00Z", "status": "in_progress", "text": "Environment Marker is getting ready for launch. The extension sync service and the new website go live on launch day; until then their checks are paused." },
+        { "at": "2026-12-13T00:28:00Z", "status": "completed", "text": "Launch is done. The extension sync service and the new website are live, and their checks are back on." }
       ]
     }
   ]
