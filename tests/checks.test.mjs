@@ -49,6 +49,17 @@ test('auth: asks Firebase Authentication with the key', async () => {
   assert.match(url, /^https:\/\/identitytoolkit\.googleapis\.com\/v1\/accounts:createAuthUri\?key=k$/)
 })
 
+test('auth: the App Check refusal counts as up, other 401s and errors as down', async () => {
+  const env = { FIREBASE_WEB_API_KEY: 'k' }
+  const appCheck = { error: { code: 401, message: 'Firebase App Check token is invalid.', status: 'UNAUTHENTICATED' } }
+  const up = await runCheck({ id: 'signin', check: { type: 'auth' } }, opts(async () => response(401, appCheck), env))
+  assert.equal(up.state, 'operational')
+  assert.equal(up.detail, 'answers (App Check enforced)')
+  const other = { error: { code: 401, message: 'API key not valid.', status: 'UNAUTHENTICATED' } }
+  assert.equal((await runCheck({ id: 'signin', check: { type: 'auth' } }, opts(async () => response(401, other), env))).state, 'outage')
+  assert.equal((await runCheck({ id: 'signin', check: { type: 'auth' } }, opts(async () => response(500, {}), env))).state, 'outage')
+})
+
 test('alerts: off by default; open and close one issue per outage', async () => {
   const calls = []
   const fetchImpl = async (url, init = {}) => {

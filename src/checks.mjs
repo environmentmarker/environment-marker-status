@@ -53,8 +53,18 @@ export const runners = {
       headers: { ...userAgent, 'Content-Type': 'application/json' },
       body: JSON.stringify({ identifier: 'status-probe@environmentmarker.io', continueUri: 'https://app.environmentmarker.io/' }),
     })
-    if (res.status !== 200) throw new Error(`HTTP ${res.status}`)
-    return {}
+    if (res.status === 200) return {}
+    // App Check is enforced on production Authentication (13/12/2026), and
+    // this probe has no App Check token. That refusal still proves the
+    // service is up and answering; any other error counts as down.
+    if (res.status === 401) {
+      let body = null
+      try { body = await res.json() } catch { /* not JSON */ }
+      if (/app check/i.test(body?.error?.message ?? '')) {
+        return { text: 'answers (App Check enforced)' }
+      }
+    }
+    throw new Error(`HTTP ${res.status}`)
   },
 }
 
